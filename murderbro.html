@@ -229,7 +229,7 @@ function kill(k,t){sfx('kill');
       else tell(w,'😱 Cinayet gördün!')}}
   tell(t,'Öldürüldün! Hayalet olarak görev yapmaya devam et');k.kills=(k.kills||0)+1}
 function nearTask(){if(!me)return -1;for(const i of me.tasks)if(!me.done.includes(i)&&d2(me,SPOTS[i])<90)return i;return -1}
-function nearVictim(){let b=null,bd=180;for(const p of G.players)if(p!==me&&p.alive&&p.role!=='imp'&&p.vis!==false){const d=d2(me,p);if(d<bd){bd=d;b=p}}return b}
+function nearVictim(){let b=null,bd=85;for(const p of G.players)if(p!==me&&p.alive&&p.role!=='imp'&&p.vis!==false){const d=d2(me,p);if(d<bd){bd=d;b=p}}return b}
 function nearBody(){let b=null,bd=130;for(const x of G.bodies){const d=d2(me,x);if(d<bd){bd=d;b=x}}return b}
 function canRep(){return me.alive&&!sabActive('reactor')&&(nearBody()||(d2(me,{x:CX,y:CY})<100&&!me.emUsed))}
 function hUseOld(){if(G.phase!=='play'||me.wk)return;const t=nearTask();if(t>=0)me.wk={i:t,t:0,need:2.5};else if(nearSab())me.wk={i:'S',t:0,need:G.sab.type==='lights'?3:4}}
